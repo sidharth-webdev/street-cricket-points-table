@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Street Cricket League points table">
+
+    <title>Street Cricket League | Points Table</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">🏏 Street Cricket</a>
+
+            <div class="nav-right">
+                <span id="welcomeText">Welcome!</span>
+                <button id="changeProfileBtn" class="profile-button">
+                    Edit Profile
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Tournament Header -->
+        <section class="hero">
+            <div>
+                <span class="eyebrow">2026 TOURNAMENT</span>
+                <h1 id="tournamentTitle">Street Cricket League</h1>
+                <p>Every run counts. Every match matters.</p>
+            </div>
+            <div class="hero-icon">🏆</div>
+        </section>
+
+        <!-- Summary Cards -->
+        <section class="summary-grid">
+
+            <article class="summary-card">
+                <span class="summary-icon">👥</span>
+                <div>
+                    <p>Total Teams</p>
+                    <h2 id="totalTeams">0</h2>
+                </div>
+            </article>
+
+            <article class="summary-card">
+                <span class="summary-icon">🏏</span>
+                <div>
+                    <p>Completed Matches</p>
+                    <h2 id="completedMatches">0</h2>
+                </div>
+            </article>
+
+            <article class="summary-card">
+                <span class="summary-icon">⏳</span>
+                <div>
+                    <p>Pending Matches</p>
+                    <h2 id="pendingMatches">0</h2>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Points Table -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">LEAGUE STANDINGS</span>
+                    <h2>Points Table</h2>
+                    <p class="section-description">
+                        Teams ranked by points and run difference.
+                    </p>
+                </div>
+
+                <span class="live-label">● Tournament Stats</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>POS</th>
+                            <th>TEAM</th>
+                            <th>PLAYED</th>
+                            <th>WON</th>
+                            <th>LOST</th>
+                            <th>TIED</th>
+                            <th>POINTS</th>
+                            <th>RUN DIFF.</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="pointsTableBody">
+                        <tr>
+                            <td colspan="8" class="loading">
+                                Loading tournament data...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-legend">
+                <span>🏆 Highest points lead the table</span>
+                <span>⭐ Your favourite team is highlighted</span>
+            </div>
+
+        </section>
+
+        <!-- Match Results -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">MATCH CENTRE</span>
+                    <h2>Match Results</h2>
+                    <p class="section-description">
+                        Results loaded from matches.json.
+                    </p>
+                </div>
+            </div>
+
+            <div id="matchResults" class="matches-grid">
+                <p class="loading">Loading matches...</p>
+            </div>
+
+        </section>
+
+        <!-- Points Rules -->
+        <section class="content-card rules-card">
+            <h2>Points System</h2>
+
+            <div class="rules-grid">
+                <div class="rule">
+                    <span class="rule-result win">WIN</span>
+                    <strong>2 Points</strong>
+                </div>
+
+                <div class="rule">
+                    <span class="rule-result tie">TIE</span>
+                    <strong>1 Point</strong>
+                </div>
+
+                <div class="rule">
+                    <span class="rule-result loss">LOSS</span>
+                    <strong>0 Points</strong>
+                </div>
+            </div>
+
+            <p class="rule-note">
+                Run Difference = Runs Scored - Runs Conceded.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Street Cricket League. Made for cricket lovers 🏏</p>
+        </div>
+    </footer>
+
+    <!-- Welcome Popup -->
+    <div class="modal-overlay" id="welcomeModal" aria-hidden="true">
+
+        <div class="modal" role="dialog" aria-modal="true">
+
+            <div class="modal-top">
+                <span class="modal-icon">🏏</span>
+                <span class="step-indicator" id="stepIndicator">
+                    STEP 1 OF 2
+                </span>
+            </div>
+
+            <!-- Step 1 -->
+            <form id="nicknameForm" class="modal-step">
+
+                <h2>Welcome, Cricket Fan!</h2>
+                <p>Before we begin, what should we call you?</p>
+
+                <label for="nickname">Your nickname</label>
+
+                <input
+                    type="text"
+                    id="nickname"
+                    placeholder="Enter your nickname"
+                    maxlength="30"
+                    required
+                    autocomplete="nickname"
+                >
+
+                <button class="primary-button" type="submit">
+                    Continue →
+                </button>
+
+            </form>
+
+            <!-- Step 2 -->
+            <form id="favouriteForm" class="modal-step hidden">
+
+                <h2>Choose Your Favourite!</h2>
+                <p>Which team are you supporting?</p>
+
+                <label for="favouriteTeam">Favourite team</label>
+
+                <select id="favouriteTeam" required>
+                    <option value="">Select a team</option>
+                </select>
+
+                <div class="modal-actions">
+
+                    <button class="back-button" id="backButton" type="button">
+                        ← Back
+                    </button>
+
+                    <button class="primary-button" type="submit">
+                        View Points Table →
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p class="privacy-note">
+                Your preferences are saved only in this browser.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Error Message -->
+    <div id="errorMessage" class="error-message hidden" role="alert"></div>
+
+</body>
+</html>

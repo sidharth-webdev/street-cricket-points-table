@@ -1,0 +1,69 @@
+
+{
+  "tournament": "Street Cricket League 2026",
+  "teams": [
+    "Thunder Strikers",
+    "Royal Challengers",
+    "Street Warriors",
+    "Super Kings",
+    "Night Riders"
+  ],
+  "matches": [
+    {
+      "match": 1,
+      "teamA": "Thunder Strikers",
+      "teamB": "Royal Challengers",
+      "scoreA": 85,
+      "scoreB": 72
+    },
+    {
+      "match": 2,
+      "teamA": "Street Warriors",
+      "teamB": "Super Kings",
+      "scoreA": 64,
+      "scoreB": 64
+    },
+    {
+      "match": 3,
+      "teamA": "Thunder Strikers",
+      "teamB": "Street Warriors",
+      "scoreA": 78,
+      "scoreB": 80
+    },
+    {
+      "match": 4,
+      "teamA": "Royal Challengers",
+      "teamB": "Super Kings",
+      "scoreA": 91,
+      "scoreB": 70
+    },
+    {
+      "match": 5,
+      "teamA": "Thunder Strikers",
+      "teamB": "Super Kings",
+      "scoreA": 88,
+      "scoreB": 75
+    },
+    {
+      "match": 6,
+      "teamA": "Royal Challengers",
+      "teamB": "Street Warriors",
+      "scoreA": 69,
+      "scoreB": 74
+    },
+    {
+      "match": 7,
+      "teamA": "Street Warriors",
+      "teamB": "Thunder Strikers",
+      "scoreA": 82,
+      "scoreB": 82
+    },
+    {
+      "match": 8,
+      "teamA": "Super Kings",
+      "teamB": "Royal Challengers",
+      "scoreA": 90,
+      "scoreB": ""
+    }
+  ]
+}
