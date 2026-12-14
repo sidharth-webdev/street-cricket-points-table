@@ -63,7 +63,7 @@
       "teamA": "Super Kings",
       "teamB": "Royal Challengers",
       "scoreA": 90,
-      "scoreB": ""
+      "scoreB": "null" 
     }
   ]
 }
